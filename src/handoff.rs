@@ -81,7 +81,7 @@ fn sha256_file(path: &Path) -> Result<String, String> {
         }
         hasher.update(&buffer[..count]);
     }
-    Ok(format!("{:x}", hasher.finalize()))
+    Ok(hasher.finalize().iter().map(|b| format!("{b:02x}")).collect())
 }
 
 fn read_report(doc: &Value, capture_path: &Path) -> Result<(), String> {
@@ -373,6 +373,7 @@ fn read_report(doc: &Value, capture_path: &Path) -> Result<(), String> {
         field(display, "active_scanout_base", "display")?,
         "display.active_scanout_base",
     )?;
+    let framebuffer = objects["display.framebuffer"].1;
     if width != 1080
         || height != 2340
         || depth != 32
@@ -496,4 +497,20 @@ pub fn run(path: &Path, capture_path: &Path) -> ExitCode {
         return ExitCode::FAILURE;
     }
     ExitCode::SUCCESS
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sha256_file_matches_known_digest() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("empty.bin");
+        std::fs::write(&path, b"").unwrap();
+        assert_eq!(
+            sha256_file(&path).unwrap(),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+    }
 }

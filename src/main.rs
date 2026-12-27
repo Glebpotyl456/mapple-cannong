@@ -88,6 +88,7 @@ fn route(cli: Cli) -> Result<Command, &'static str> {
         (_, KernelCheck { .. }) => return Err("kernel check is local"),
         (_, Memory { .. }) => return Err("memory audit is local"),
         (_, HandoffCheck { .. }) => return Err("handoff report check is local"),
+        (_, AdtAddPeripherals { .. }) => return Err("ADT augmentation is local"),
         (Native, BootLog(f)) => cmd.arg("bootlog").args(f.args),
         (Hosted, BootLog(f)) => cmd.args(["phone", "log"]).args(f.args),
         (Native, Ctl(f)) => cmd.arg("ctl").args(f.args),
@@ -281,5 +282,12 @@ mod tests {
             assert!(args.eq(expected.split_whitespace().map(std::ffi::OsStr::new)));
         }
         assert!(route(Cli::parse_from(["test", "--boot", "hosted", "ctl"])).is_err());
+        assert!(route(Cli::parse_from([
+            "test",
+            "adt-add-peripherals",
+            "adt.bin",
+            "out.bin"
+        ]))
+        .is_err());
     }
 }
