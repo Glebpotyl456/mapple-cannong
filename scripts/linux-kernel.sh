@@ -67,6 +67,14 @@ PINS
     exit
 fi
 source "$work/prefix/env.sh"
+# Host tools are Linux ELF programs: link them with the host GNU ld instead of
+# the Apple ld64 shim env.sh puts first on PATH.
+host_ld=$(PATH="$original_path" command -v ld || true)
+if [[ -n $host_ld ]]; then
+    mkdir -p "$work/hostbin"
+    ln -sfn "$host_ld" "$work/hostbin/ld"
+    export PATH="$work/hostbin:$PATH"
+fi
 unset CCC_OVERRIDE_OPTIONS
 export UNIXNU_SDKROOT="$work/sdk" PLATFORM=MacOSX MIG="$XNU_LINUX_PREFIX/bin/mig" MIGCOM="$XNU_LINUX_PREFIX/bin/migcom"
 if [[ -d deps/usr/include ]]; then
