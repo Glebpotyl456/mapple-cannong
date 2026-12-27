@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000..41d35fa
 --- /dev/null
 +++ b/iokit/Kernel/arm/CannongGPUState.cpp
-@@ -0,0 +1,157 @@
+@@ -0,0 +1,159 @@
 +/*
 + * Cannong read-only MT6853 GPU power and clock handoff snapshot.
 + *
@@ -27,6 +27,8 @@ index 0000000..41d35fa
 +#include <pexpert/pexpert.h>
 +#include <mach/vm_prot.h>
 +#include <mach/vm_types.h>
++
++extern "C" vm_offset_t ml_io_map_with_prot(vm_offset_t phys_addr, vm_size_t size, vm_prot_t prot);
 +
 +#define CANNONG_GPU_STATE_REG_COUNT 12
 +#define CANNONG_GPU_STATE_REGION_COUNT 6

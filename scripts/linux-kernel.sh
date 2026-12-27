@@ -88,7 +88,7 @@ args=(PLATFORM=MacOSX FAKEROOT_DIR="$work/sdk" ARCH_CONFIGS=ARM64 MACHINE_CONFIG
 case $1 in
 check)
     cd macos-obj/DEVELOPMENT_ARM64_MT6853
-    llvm-nm osfmk/DEVELOPMENT/arm_init.o | grep " U _cannong_mtu3_probe$"
+    llvm-nm osfmk/DEVELOPMENT/arm_init.o | grep " U _cannong_mtu3_probe_snapshot$"
     llvm-nm osfmk/DEVELOPMENT/arm_init.o | grep " U _cannong_mtu3_dma_reserve$"
     llvm-nm osfmk/DEVELOPMENT/arm_init.o | grep " U _cannong_mtu3_dma_sync$"
     llvm-nm osfmk/DEVELOPMENT/arm_init.o | grep " T _cannong_mtu3_dma_cache_sync$"
