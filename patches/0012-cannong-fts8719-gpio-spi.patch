@@ -2,7 +2,7 @@ diff --git a/iokit/Kernel/arm/hid/CannongFTS8719.cpp b/iokit/Kernel/arm/hid/Cann
 new file mode 100644
 --- /dev/null
 +++ b/iokit/Kernel/arm/hid/CannongFTS8719.cpp
-@@ -0,0 +1,393 @@
+@@ -0,0 +1,394 @@
 +/*
 + * FTS8719-family report path for Redmi Note 9T (cannong).
 + *
@@ -165,9 +165,10 @@ new file mode 100644
 +	configurePins();
 +	/* The GPIO nub owns the MMIO window, while the separate fts_ts nub carries
 +	 * the EINT specifier consumed by IOInterruptEventSource. */
-+	OSPtr<OSDictionary> matching = IOService::nameMatching("fts_ts");
++	OSDictionary *matching = IOService::nameMatching("fts_ts");
 +	if (matching) {
-+		fTouchNub = IOService::copyMatchingService(matching.get()).detach();
++		fTouchNub = IOService::copyMatchingService(matching);
++		matching->release();
 +	}
 +	if (fTouchNub != NULL) {
 +		fInterrupt = IOInterruptEventSource::interruptEventSource(this,

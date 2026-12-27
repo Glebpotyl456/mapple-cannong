@@ -52,7 +52,7 @@ new file mode 100644
 +#include <pexpert/device_tree.h>
 +#include <pexpert/pexpert.h>
 +#include <sys/types.h>
-+#include <vm/vm_types.h>
++#include <mach/vm_types.h>
 +
 +extern "C" vm_offset_t ml_io_map(vm_offset_t phys_addr, vm_size_t size);
 +

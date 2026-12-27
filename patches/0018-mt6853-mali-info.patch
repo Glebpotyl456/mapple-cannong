@@ -26,7 +26,7 @@ index 0000000..4335d7c
 +#include <IOKit/IOService.h>
 +#include <IOKit/IOMemoryDescriptor.h>
 +#include <pexpert/pexpert.h>
-+#include <vm/vm_types.h>
++#include <mach/vm_types.h>
 +
 +#define CANNONG_MALI_PHYS       0x13000000
 +#define CANNONG_MALI_MAP_SIZE   0x00004000
